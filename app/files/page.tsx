@@ -345,8 +345,8 @@ export default function FilesPage() {
 
       {/* File Editor Modal */}
       {editingFileId && editingFile && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-6">
-          <div className="bg-white rounded-[2rem] p-6 w-full max-w-[440px] h-[70vh] shadow-2xl relative flex flex-col animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 md:p-6">
+          <div className="bg-white rounded-[2rem] p-5 md:p-6 w-full max-w-lg md:max-w-4xl h-[85vh] shadow-2xl relative flex flex-col animate-in fade-in zoom-in-95 duration-200">
             <button onClick={() => setEditingFileId(null)} className="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
               <X size={24} />
             </button>
@@ -388,8 +388,12 @@ export default function FilesPage() {
                       <img src={editingFile.content} alt={editingFile.name} className="max-h-full max-w-full object-contain rounded-lg shadow-sm border border-gray-100" />
                     </div>
                   ) : editingFile.type === 'PDF' ? (
-                    <div className="flex-1 w-full overflow-hidden rounded-lg border border-gray-200">
-                      <iframe src={editingFile.content} className="w-full h-full" title={editingFile.name}></iframe>
+                    <div className="flex-1 w-full overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
+                      <iframe 
+                        src={editingFile.content.startsWith('http') ? `https://docs.google.com/viewer?url=${encodeURIComponent(editingFile.content)}&embedded=true` : editingFile.content} 
+                        className="w-full h-full border-0" 
+                        title={editingFile.name}
+                      ></iframe>
                     </div>
                   ) : editingFile.type === 'Word' || editingFile.type === 'PPT' ? (
                     <div className="flex-1 w-full overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
