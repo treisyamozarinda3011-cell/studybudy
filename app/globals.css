@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 255 255 255; /* white */
+    --foreground: 110 75 77; /* #6e4b4d */
+    
+    --primary: 251 186 198; /* #fbbac6 */
+    --primary-foreground: 255 255 255;
+    
+    --card: 255 255 255;
+    --card-foreground: 110 75 77;
+
+    --muted: 245 245 245;
+    --muted-foreground: 160 160 160;
+
+    --border: 240 240 240;
+
+    --input-bg: 250 240 242;
+  }
+
+  /* When theme is blue, update the variables */
+  body.theme-blue {
+    --background: 255 255 255; /* white */
+    --foreground: 70 90 130; /* a darker blue */
+    
+    --primary: 184 205 248; /* #b8cdf8 */
+    --primary-foreground: 255 255 255;
+    
+    --card: 255 255 255;
+    --card-foreground: 70 90 130;
+
+    --input-bg: 240 244 250;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    @apply bg-[rgb(var(--background))] text-[rgb(var(--foreground))] antialiased transition-colors duration-300;
+  }
 }
