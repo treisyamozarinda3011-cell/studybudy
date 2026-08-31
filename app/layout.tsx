@@ -25,14 +25,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} min-h-screen bg-[#fef5f6]`}>
-        <div className="mx-auto flex min-h-screen max-w-[480px] flex-col bg-white shadow-xl relative overflow-hidden transition-colors duration-300">
-          <ThemeProvider>
-            <DataProvider>
+      <body className={`${inter.className} min-h-screen bg-[#fafafa] md:bg-[#f6f7fb] text-gray-800`}>
+        <ThemeProvider>
+          <DataProvider>
+            <div className="min-h-screen w-full max-w-7xl mx-auto bg-white shadow-sm md:shadow-md relative transition-all duration-300 flex flex-col">
               {children}
-            </DataProvider>
-          </ThemeProvider>
-        </div>
+            </div>
+          </DataProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

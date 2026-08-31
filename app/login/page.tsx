@@ -49,10 +49,12 @@ export default function AuthPage() {
         setLoading(false)
         return
       }
-      const { error } = await supabase.auth.signUp({ email, password })
+      const { data, error } = await supabase.auth.signUp({ email, password })
       if (error) setMessage({ type: 'error', text: error.message })
-      else {
-        setMessage({ type: 'success', text: 'Account created! Please check your email to verify.' })
+      else if (data?.session) {
+        window.location.href = '/profile'
+      } else {
+        setMessage({ type: 'success', text: 'Akun berhasil dibuat! Silakan login.' })
         setMode('login')
       }
     } else if (mode === 'forgot_password') {
@@ -68,16 +70,17 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="flex flex-1 flex-col items-center px-8 py-16 h-full w-full bg-white overflow-y-auto">
-      {/* Back button if not in login mode */}
-      {mode !== 'login' && (
-        <button 
-          onClick={() => setMode('login')}
-          className="absolute top-6 left-6 text-[rgb(var(--foreground))] opacity-70 hover:opacity-100"
-        >
-          <ArrowLeft size={24} />
-        </button>
-      )}
+    <div className="flex flex-1 flex-col items-center justify-center min-h-screen w-full bg-white md:bg-[#fafafa] p-4 md:p-8">
+      <div className="w-full max-w-md bg-white rounded-[2.5rem] md:shadow-xl md:border md:border-gray-100 p-6 md:p-10 flex flex-col items-center relative transition-all">
+        {/* Back button if not in login mode */}
+        {mode !== 'login' && (
+          <button 
+            onClick={() => setMode('login')}
+            className="absolute top-6 left-6 text-[rgb(var(--foreground))] opacity-70 hover:opacity-100"
+          >
+            <ArrowLeft size={24} />
+          </button>
+        )}
 
       {/* Header / Logo */}
       <div className="flex flex-col items-center gap-2 mb-10 mt-2">
@@ -204,6 +207,7 @@ export default function AuthPage() {
           </div>
         )}
       </form>
+      </div>
     </div>
   )
 }

@@ -110,132 +110,147 @@ export default function CalendarPage() {
   const calendarIcon = isPink ? '/images/calendar girl.png' : '/images/calendar boy.png'
 
   return (
-    <div className="flex flex-col min-h-screen w-full bg-[#fafafa] relative pb-20 overflow-y-auto overflow-x-hidden">
+    <div className="flex flex-col min-h-screen w-full bg-[#fafafa] relative pb-20 md:pb-10 md:pl-64 overflow-y-auto overflow-x-hidden">
       <TopHeader />
 
-      <div className="px-6 mt-4 flex flex-col gap-4 relative">
+      <div className="px-6 md:px-10 mt-4 flex flex-col gap-6 relative">
         
-        {/* Header: Dog Sticker with "Calendar" text to its right */}
-        <div className="flex items-center gap-3 z-10 relative ml-4 -mb-5 w-fit">
-          <div className="relative w-14 h-14 flex-shrink-0 filter drop-shadow-sm">
-            <Image src={calendarIcon} alt="Icon" fill className="object-contain" />
+        {/* Header: Sticker with "Calendar" text */}
+        <div className="flex items-center justify-between z-10 relative">
+          <div className="flex items-center gap-3 ml-2">
+            <div className="relative w-14 h-14 flex-shrink-0 filter drop-shadow-sm">
+              <Image src={calendarIcon} alt="Icon" fill className="object-contain" />
+            </div>
+            <h2 className={`text-2xl md:text-3xl font-bold ${titleColor}`}>Calendar</h2>
           </div>
-          <h2 className={`text-2xl font-bold ${titleColor}`}>Calendar</h2>
+
+          <button onClick={() => openAddModal()} className={`px-6 py-2.5 rounded-full ${fabBg} shadow-sm hidden md:flex items-center gap-2 font-bold hover:scale-105 active:scale-95 transition-all text-sm`}>
+            <Plus size={18} strokeWidth={2.5} />
+            Tambah Acara
+          </button>
         </div>
 
-        {/* Calendar Box */}
-        <div className={`${calBg} ${calBorder} rounded-[2rem] pt-8 pb-6 px-4 shadow-sm relative`}>
+        {/* 2-Column Desktop Grid Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
-          {/* Month Navigator */}
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <button onClick={handlePrevMonth} className="w-8 h-8 rounded-full border border-gray-400 flex items-center justify-center text-gray-600 hover:bg-gray-50 active:scale-95 transition-all">
-              <ChevronLeft size={18} />
-            </button>
-            <h3 className={`text-xl font-bold ${textColor} w-32 text-center`}>
-              {currentDate.toLocaleString('default', { month: 'long' })}
-            </h3>
-            <button onClick={handleNextMonth} className="w-8 h-8 rounded-full border border-gray-400 flex items-center justify-center text-gray-600 hover:bg-gray-50 active:scale-95 transition-all">
-              <ChevronRight size={18} />
-            </button>
-          </div>
-
-          {/* Weekdays */}
-          <div className="grid grid-cols-7 gap-1 mb-4">
-            {weekDays.map(day => (
-              <div key={day} className="text-center text-[10px] font-bold text-gray-500">{day}</div>
-            ))}
-          </div>
-
-          {/* Days Grid */}
-          <div className="grid grid-cols-7 gap-y-4 gap-x-1 justify-items-center">
-            {/* Prev month */}
-            {prevDays.map(day => (
-              <div key={`prev-${day}`} className="w-8 h-8 flex items-center justify-center text-sm font-medium text-pink-200 opacity-60">
-                {day}
-              </div>
-            ))}
-            
-            {currentDays.map(day => {
-              const realToday = new Date()
-              const isToday = realToday.getDate() === day && realToday.getMonth() === month && realToday.getFullYear() === year
+          {/* Left Column: Calendar Box (lg:col-span-7) */}
+          <div className="lg:col-span-7">
+            <div className={`${calBg} ${calBorder} rounded-[2rem] pt-8 pb-6 px-4 md:px-8 shadow-sm relative`}>
               
-              const evt = getEventForDay(day)
-              const eventColor = evt ? (evt.type === 'Exam' ? 'red' : isPink ? 'pink' : 'blue') : null
+              {/* Month Navigator */}
+              <div className="flex items-center justify-center gap-6 mb-6">
+                <button onClick={handlePrevMonth} className="w-9 h-9 rounded-full border border-gray-400 flex items-center justify-center text-gray-600 hover:bg-gray-50 active:scale-95 transition-all">
+                  <ChevronLeft size={20} />
+                </button>
+                <h3 className={`text-xl md:text-2xl font-bold ${textColor} min-w-[140px] text-center`}>
+                  {currentDate.toLocaleString('default', { month: 'long' })}
+                </h3>
+                <button onClick={handleNextMonth} className="w-9 h-9 rounded-full border border-gray-400 flex items-center justify-center text-gray-600 hover:bg-gray-50 active:scale-95 transition-all">
+                  <ChevronRight size={20} />
+                </button>
+              </div>
 
-              return (
-                <div key={`curr-${day}`} className="relative flex flex-col items-center justify-center w-9 h-9 cursor-pointer group" onClick={() => handleDayClick(day)}>
-                  <div className={`w-8 h-8 flex items-center justify-center text-sm font-bold rounded-full transition-colors
-                    ${isToday ? selectedBg : ''}
-                    ${!isToday ? 'text-gray-800 group-hover:bg-gray-100' : ''}
-                  `}>
+              {/* Weekdays */}
+              <div className="grid grid-cols-7 gap-1 mb-4">
+                {weekDays.map(day => (
+                  <div key={day} className="text-center text-[10px] md:text-xs font-bold text-gray-500 tracking-wider">{day}</div>
+                ))}
+              </div>
+
+              {/* Days Grid */}
+              <div className="grid grid-cols-7 gap-y-3 md:gap-y-4 gap-x-1 justify-items-center">
+                {/* Prev month */}
+                {prevDays.map(day => (
+                  <div key={`prev-${day}`} className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center text-sm font-medium text-pink-200 opacity-60">
                     {day}
                   </div>
-                  {eventColor && (
-                    <div className={`absolute bottom-0 w-1.5 h-1.5 rounded-full ${eventColor === 'pink' ? 'bg-pink-400' : eventColor === 'red' ? 'bg-red-500' : 'bg-blue-400'}`} />
-                  )}
-                </div>
-              )
-            })}
+                ))}
+                
+                {currentDays.map(day => {
+                  const realToday = new Date()
+                  const isToday = realToday.getDate() === day && realToday.getMonth() === month && realToday.getFullYear() === year
+                  
+                  const evt = getEventForDay(day)
+                  const eventColor = evt ? (evt.type === 'Exam' ? 'red' : isPink ? 'pink' : 'blue') : null
 
-            {/* Next month */}
-            {nextDays.map(day => (
-              <div key={`next-${day}`} className="w-8 h-8 flex items-center justify-center text-sm font-medium text-pink-200 opacity-60">
-                {day}
-              </div>
-            ))}
-          </div>
+                  return (
+                    <div key={`curr-${day}`} className="relative flex flex-col items-center justify-center w-9 h-9 md:w-10 md:h-10 cursor-pointer group" onClick={() => handleDayClick(day)}>
+                      <div className={`w-8 h-8 md:w-10 md:h-10 flex items-center justify-center text-sm md:text-base font-bold rounded-full transition-colors
+                        ${isToday ? selectedBg : ''}
+                        ${!isToday ? 'text-gray-800 group-hover:bg-gray-100' : ''}
+                      `}>
+                        {day}
+                      </div>
+                      {eventColor && (
+                        <div className={`absolute bottom-0 w-1.5 h-1.5 rounded-full ${eventColor === 'pink' ? 'bg-pink-400' : eventColor === 'red' ? 'bg-red-500' : 'bg-blue-400'}`} />
+                      )}
+                    </div>
+                  )
+                })}
 
-          {/* Year */}
-          <div className="text-center mt-6">
-            <span className={`text-lg font-bold ${textColor}`}>{year}</span>
-          </div>
-        </div>
-
-        {/* Upcoming Events Section */}
-        <div className="flex flex-col gap-4 mt-2">
-          <div className="flex justify-between items-end">
-            <h3 className="text-lg font-bold text-gray-900">Acara Mendatang</h3>
-            <span className={`text-sm font-bold ${isPink ? 'text-[#8c6769]' : 'text-[#496b99]'}`}>View All</span>
-          </div>
-
-          {events.length === 0 ? (
-            <div className="text-center py-10 text-gray-400 font-medium border border-dashed rounded-3xl">Belum ada acara bulan ini.</div>
-          ) : (
-            events.map(event => {
-              const eventDate = new Date(event.date)
-              const isExam = event.type === 'Exam'
-              return (
-                <div key={event.id} className="bg-[#fafafa] rounded-3xl p-4 flex items-center gap-4 border border-gray-100 shadow-sm mb-2 relative">
-                  <div className={`w-14 h-14 rounded-2xl ${isExam ? 'bg-[#ffe5e5] border-2 border-red-200' : 'bg-white border border-gray-200'} flex flex-col items-center justify-center flex-shrink-0`}>
-                    <span className={`text-lg font-bold ${isExam ? 'text-red-500' : 'text-gray-800'} leading-none`}>{eventDate.getDate() || '?'}</span>
-                    <span className={`text-[10px] font-bold ${isExam ? 'text-red-400' : 'text-gray-400'}`}>
-                      {eventDate.toLocaleDateString('id-ID', { month: 'short' }).toUpperCase() || '?'}
-                    </span>
+                {/* Next month */}
+                {nextDays.map(day => (
+                  <div key={`next-${day}`} className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center text-sm font-medium text-pink-200 opacity-60">
+                    {day}
                   </div>
-                  <div className="flex flex-col flex-1">
-                    <span className="font-bold text-gray-900">{event.title}</span>
-                    <div className="flex items-center gap-1 text-gray-500 mt-1">
-                      {isExam ? <span className="text-[10px] font-bold text-red-500">! Very Important</span> : <span className="text-[10px] font-medium">{event.type}</span>}
+                ))}
+              </div>
+
+              {/* Year */}
+              <div className="text-center mt-6">
+                <span className={`text-lg md:text-xl font-bold ${textColor}`}>{year}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Upcoming Events Section (lg:col-span-5) */}
+          <div className="lg:col-span-5 flex flex-col gap-4">
+            <div className="flex justify-between items-end">
+              <h3 className="text-lg md:text-xl font-bold text-gray-900">Acara Mendatang</h3>
+              <span className={`text-sm font-bold ${isPink ? 'text-[#8c6769]' : 'text-[#496b99]'}`}>View All</span>
+            </div>
+
+            {events.length === 0 ? (
+              <div className="text-center py-12 text-gray-400 font-medium border border-dashed rounded-3xl">Belum ada acara bulan ini.</div>
+            ) : (
+              events.map(event => {
+                const eventDate = new Date(event.date)
+                const isExam = event.type === 'Exam'
+                return (
+                  <div key={event.id} className="bg-white rounded-3xl p-4 flex items-center gap-4 border border-gray-100 shadow-sm transition-all hover:shadow-md relative">
+                    <div className={`w-14 h-14 rounded-2xl ${isExam ? 'bg-[#ffe5e5] border-2 border-red-200' : 'bg-[#fafafa] border border-gray-200'} flex flex-col items-center justify-center flex-shrink-0`}>
+                      <span className={`text-lg font-bold ${isExam ? 'text-red-500' : 'text-gray-800'} leading-none`}>{eventDate.getDate() || '?'}</span>
+                      <span className={`text-[10px] font-bold ${isExam ? 'text-red-400' : 'text-gray-400'}`}>
+                        {eventDate.toLocaleDateString('id-ID', { month: 'short' }).toUpperCase() || '?'}
+                      </span>
+                    </div>
+                    <div className="flex flex-col flex-1">
+                      <span className="font-bold text-gray-900 text-sm md:text-base">{event.title}</span>
+                      <div className="flex items-center gap-1 text-gray-500 mt-1">
+                        {isExam ? <span className="text-xs font-bold text-red-500">! Important Exam</span> : <span className="text-xs font-medium">{event.type}</span>}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <button onClick={() => openEditModal(event)} className="opacity-60 hover:text-blue-500 p-2">
+                        <Pencil size={18} strokeWidth={2} />
+                      </button>
+                      <button onClick={() => handleDelete(event.id)} className="opacity-60 hover:text-red-500 p-2">
+                        <Trash2 size={18} strokeWidth={2} />
+                      </button>
                     </div>
                   </div>
-                  <div className="flex flex-col gap-2">
-                    <button onClick={() => openEditModal(event)} className="opacity-60 hover:text-blue-500 p-2">
-                      <Pencil size={18} strokeWidth={2} />
-                    </button>
-                    <button onClick={() => handleDelete(event.id)} className="opacity-60 hover:text-red-500 p-2">
-                      <Trash2 size={18} strokeWidth={2} />
-                    </button>
-                  </div>
-                </div>
-              )
-            })
-          )}
-          {/* Add Event Button (End of content) */}
-          <div className="flex justify-end mt-2 mb-4">
-            <button onClick={() => openAddModal()} className={`w-14 h-14 rounded-full ${fabBg} shadow-sm flex items-center justify-center hover:scale-105 active:scale-95 transition-all`}>
-              <Plus size={24} strokeWidth={2.5} />
-            </button>
+                )
+              })
+            )}
+
+            {/* Mobile Add Event FAB Button */}
+            <div className="flex justify-end mt-2 mb-4 md:hidden">
+              <button onClick={() => openAddModal()} className={`w-14 h-14 rounded-full ${fabBg} shadow-sm flex items-center justify-center hover:scale-105 active:scale-95 transition-all`}>
+                <Plus size={24} strokeWidth={2.5} />
+              </button>
+            </div>
           </div>
+
         </div>
       </div>
 

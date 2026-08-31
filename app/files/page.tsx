@@ -165,13 +165,13 @@ export default function FilesPage() {
   const editingFile = editingFileId ? files.find(f => f.id === editingFileId) : null
 
   return (
-    <div className="flex flex-col min-h-screen w-full bg-[#fafafa] relative pb-20 overflow-y-auto overflow-x-hidden">
+    <div className="flex flex-col min-h-screen w-full bg-[#fafafa] relative pb-20 md:pb-10 md:pl-64 overflow-y-auto overflow-x-hidden">
       <TopHeader />
 
-      <div className="px-6 mt-6 flex flex-col gap-6">
+      <div className="px-6 md:px-10 mt-6 flex flex-col gap-6">
         
         {/* Search Bar */}
-        <div className={`relative flex items-center w-full rounded-full border ${searchBorder} bg-white px-4 py-3 shadow-sm`}>
+        <div className={`relative flex items-center w-full max-w-2xl rounded-full border ${searchBorder} bg-white px-5 py-3.5 shadow-sm`}>
           <Search size={20} className={`${searchText} opacity-70`} />
           <input 
             type="text" 
@@ -188,10 +188,10 @@ export default function FilesPage() {
             </button>
           )}
           <div>
-            <h2 className={`text-xl font-bold ${titleColor}`}>
+            <h2 className={`text-xl md:text-2xl font-bold ${titleColor}`}>
               {currentFolderId ? currentFolder?.name : 'Files & Folder'}
             </h2>
-            <p className="text-gray-500 text-xs font-medium mt-1">
+            <p className="text-gray-500 text-xs md:text-sm font-medium mt-1">
               {currentFolderId ? 'Manage files in this folder' : 'Keep your study materials organized and cute!'}
             </p>
           </div>
@@ -217,8 +217,8 @@ export default function FilesPage() {
               <Upload size={24} />
             </div>
             <div className="flex flex-col items-center text-center">
-              <span className={`text-lg font-bold ${titleColor}`}>Drop files here</span>
-              <span className="text-xs text-gray-500 mt-1">or click to browse from<br/>your device</span>
+              <span className={`text-lg md:text-xl font-bold ${titleColor}`}>Drop files here</span>
+              <span className="text-xs md:text-sm text-gray-500 mt-1">or click to browse from your device</span>
             </div>
             <button disabled={isUploading} onClick={() => fileInputRef.current?.click()} className={`${uploadBtnBg} text-white text-sm font-bold px-8 py-3 rounded-full mt-2 hover:brightness-110 active:scale-95 transition-all ${isUploading ? 'opacity-70 cursor-not-allowed' : ''}`}>
               {isUploading ? 'Mengunggah...' : 'Select Files'}
@@ -229,7 +229,7 @@ export default function FilesPage() {
 
         {/* Folders Grid (Only root) */}
         {!currentFolderId && (
-          <div className="grid grid-cols-2 gap-x-4 gap-y-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-6">
             
             {folders.map(folder => (
               <div key={folder.id} className="flex flex-col gap-2 items-center group">
@@ -266,7 +266,7 @@ export default function FilesPage() {
         {/* File List */}
         <div className="flex flex-col gap-4 mt-2 mb-8">
           <div className="flex justify-between items-center">
-            <h3 className={`text-lg font-bold ${titleColor}`}>{currentFolderId ? 'Files in Folder' : 'Recent Files'}</h3>
+            <h3 className={`text-lg md:text-xl font-bold ${titleColor}`}>{currentFolderId ? 'Files in Folder' : 'Recent Files'}</h3>
             <div className="flex items-center gap-1 border border-[#34a853] rounded p-1 text-[#34a853]">
               <LayoutGrid size={14} className="opacity-50" />
               <ListIcon size={14} />
@@ -274,36 +274,38 @@ export default function FilesPage() {
           </div>
 
           {displayedFiles.length === 0 ? (
-            <div className="text-center py-6 text-gray-400 font-medium">Belum ada file di sini.</div>
+            <div className="text-center py-8 text-gray-400 font-medium border border-dashed rounded-3xl">Belum ada file di sini.</div>
           ) : (
-            displayedFiles.map(file => (
-              <div key={file.id} className={`bg-white rounded-3xl p-4 flex items-center gap-4 border ${folderBorder} shadow-sm transition-transform hover:scale-[1.02] cursor-pointer`} onClick={() => openFileEditor(file)}>
-                <div className="w-12 h-12 rounded-xl bg-[#fcfcfc] border border-gray-100 flex items-center justify-center text-gray-500 flex-shrink-0">
-                  {file.type === 'Image' ? <ImageIcon size={20} /> : <FileText size={20} />}
-                </div>
-                <div className="flex flex-col flex-1 truncate">
-                  <span className="text-xs font-bold text-gray-700 truncate">{file.name}</span>
-                  <div className="flex items-center gap-1 text-[9px] font-medium text-gray-500 mt-1">
-                    <span>{file.size}</span>
-                    <span>•</span>
-                    <span>Just now</span>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {displayedFiles.map(file => (
+                <div key={file.id} className={`bg-white rounded-3xl p-4 flex items-center gap-4 border ${folderBorder} shadow-sm transition-transform hover:scale-[1.02] cursor-pointer`} onClick={() => openFileEditor(file)}>
+                  <div className="w-12 h-12 rounded-xl bg-[#fcfcfc] border border-gray-100 flex items-center justify-center text-gray-500 flex-shrink-0">
+                    {file.type === 'Image' ? <ImageIcon size={20} /> : <FileText size={20} />}
+                  </div>
+                  <div className="flex flex-col flex-1 truncate">
+                    <span className="text-xs font-bold text-gray-700 truncate">{file.name}</span>
+                    <div className="flex items-center gap-1 text-[9px] font-medium text-gray-500 mt-1">
+                      <span>{file.size}</span>
+                      <span>•</span>
+                      <span>Just now</span>
+                    </div>
+                  </div>
+                  <div className="flex gap-2 text-[#4a5568]">
+                    <button onClick={(e) => { e.stopPropagation(); openFileEditor(file); }} className="hover:text-blue-500 p-1">
+                      <Pencil size={16} strokeWidth={2} />
+                    </button>
+                    <button onClick={(e) => { e.stopPropagation(); handleDeleteFile(file.id); }} className="hover:text-red-500 p-1">
+                      <Trash2 size={16} strokeWidth={2} />
+                    </button>
                   </div>
                 </div>
-                <div className="flex gap-2 text-[#4a5568]">
-                  <button onClick={(e) => { e.stopPropagation(); openFileEditor(file); }} className="hover:text-blue-500 p-1">
-                    <Pencil size={16} strokeWidth={2} />
-                  </button>
-                  <button onClick={(e) => { e.stopPropagation(); handleDeleteFile(file.id); }} className="hover:text-red-500 p-1">
-                    <Trash2 size={16} strokeWidth={2} />
-                  </button>
-                </div>
-              </div>
-            ))
+              ))}
+            </div>
           )}
 
           {/* Add Folder Button (End of content) */}
           {!currentFolderId && (
-            <div className="flex justify-end mt-4 mb-4">
+            <div className="flex justify-end mt-4 mb-4 md:hidden">
               <button onClick={openAddFolderModal} className={`w-14 h-14 rounded-full ${fabBg} shadow-sm flex items-center justify-center hover:scale-105 active:scale-95 transition-all`}>
                 <FolderPlus size={24} strokeWidth={2.5} />
               </button>
