@@ -4,7 +4,7 @@ import { useState, useRef } from 'react'
 import { useTheme } from '@/components/ThemeProvider'
 import { TopHeader } from '@/components/TopHeader'
 import { BottomNav } from '@/components/BottomNav'
-import { Search, Upload, Pencil, Trash2, Folder as FolderIcon, Plus, LayoutGrid, List as ListIcon, FileText, Image as ImageIcon, FolderPlus, X, ChevronLeft, Save, LogIn } from 'lucide-react'
+import { Search, Upload, Pencil, Trash2, Folder as FolderIcon, Plus, LayoutGrid, List as ListIcon, FileText, Image as ImageIcon, Video, FolderPlus, X, ChevronLeft, Save, LogIn } from 'lucide-react'
 import { useData } from '@/components/DataProvider'
 import { createClient } from '@/utils/supabase/client'
 
@@ -80,6 +80,7 @@ export default function FilesPage() {
     if (!file) return
 
     const isImage = file.type.startsWith('image/')
+    const isVideo = file.type.startsWith('video/') || file.name.toLowerCase().endsWith('.mp4') || file.name.toLowerCase().endsWith('.webm') || file.name.toLowerCase().endsWith('.mov') || file.name.toLowerCase().endsWith('.mkv') || file.name.toLowerCase().endsWith('.avi')
     const isPDF = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
     const isWord = file.name.toLowerCase().endsWith('.doc') || file.name.toLowerCase().endsWith('.docx')
     const isPPT = file.name.toLowerCase().endsWith('.ppt') || file.name.toLowerCase().endsWith('.pptx')
@@ -87,6 +88,7 @@ export default function FilesPage() {
 
     let type: any = 'Unknown'
     if (isImage) type = 'Image'
+    else if (isVideo) type = 'Video'
     else if (isPDF) type = 'PDF'
     else if (isWord) type = 'Word'
     else if (isPPT) type = 'PPT'
@@ -280,7 +282,7 @@ export default function FilesPage() {
               {displayedFiles.map(file => (
                 <div key={file.id} className={`bg-white rounded-3xl p-4 flex items-center gap-4 border ${folderBorder} shadow-sm transition-transform hover:scale-[1.02] cursor-pointer`} onClick={() => openFileEditor(file)}>
                   <div className="w-12 h-12 rounded-xl bg-[#fcfcfc] border border-gray-100 flex items-center justify-center text-gray-500 flex-shrink-0">
-                    {file.type === 'Image' ? <ImageIcon size={20} /> : <FileText size={20} />}
+                    {file.type === 'Image' ? <ImageIcon size={20} /> : file.type === 'Video' ? <Video size={20} /> : <FileText size={20} />}
                   </div>
                   <div className="flex flex-col flex-1 truncate">
                     <span className="text-xs font-bold text-gray-700 truncate">{file.name}</span>
@@ -353,7 +355,7 @@ export default function FilesPage() {
             
             <div className="flex items-center gap-3 mb-4 pr-8">
               <div className="w-10 h-10 rounded-xl bg-[#fcfcfc] border border-gray-100 flex items-center justify-center text-gray-500 flex-shrink-0">
-                {editingFile.type === 'Image' ? <ImageIcon size={20} /> : <FileText size={20} />}
+                {editingFile.type === 'Image' ? <ImageIcon size={20} /> : editingFile.type === 'Video' ? <Video size={20} /> : <FileText size={20} />}
               </div>
               <input 
                 type="text" 
@@ -386,6 +388,10 @@ export default function FilesPage() {
                   editingFile.type === 'Image' ? (
                     <div className="flex-1 w-full flex items-center justify-center overflow-hidden">
                       <img src={editingFile.content} alt={editingFile.name} className="max-h-full max-w-full object-contain rounded-lg shadow-sm border border-gray-100" />
+                    </div>
+                  ) : editingFile.type === 'Video' ? (
+                    <div className="flex-1 w-full flex items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-black">
+                      <video src={editingFile.content} controls className="max-h-full max-w-full rounded-xl" />
                     </div>
                   ) : editingFile.type === 'PDF' ? (
                     <div className="flex-1 w-full overflow-hidden rounded-lg border border-gray-200 bg-gray-50">

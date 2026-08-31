@@ -22,7 +22,7 @@ export type CalendarEvent = {
 export type FileItem = {
   id: string
   name: string
-  type: 'PDF' | 'Image' | 'Document' | 'Unknown' | 'Word' | 'PPT'
+  type: 'PDF' | 'Image' | 'Document' | 'Unknown' | 'Word' | 'PPT' | 'Video'
   size: string
   folderId?: string | null
   content?: string
@@ -306,7 +306,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     
     await supabase.from('files').delete().eq('id', id)
 
-    if (fileToDelete && (fileToDelete.type === 'Image' || fileToDelete.type === 'PDF') && fileToDelete.content) {
+    if (fileToDelete && (fileToDelete.type === 'Image' || fileToDelete.type === 'PDF' || fileToDelete.type === 'Video') && fileToDelete.content) {
       try {
         const url = new URL(fileToDelete.content)
         const pathSegments = url.pathname.split('/user_files/')
